@@ -1,59 +1,111 @@
-import { Session } from 'openf1-js';
-import { F1ApiService } from './F1ApiService';
+import { F1ApiService, Driver, Session, Meeting } from './F1ApiService';
 import { StorageService } from './StorageService';
-import { Driver } from 'unstorage';
 
 const api = new F1ApiService();
 
 export const DataService = {
-  events: () => {
-    return api
-      .getSessions({
-        session_type: ['Race', 'Qualifying'],
-        year: '2026',
-      })
-      .catch((error) => {
-        console.error(error);
-        return null;
-      })
-      .then(async (results) => {
-        if (!results || typeof results === 'string') {
-          return {
-            cached: true,
-            results: (await StorageService.get<Session[]>('events')) ?? [],
-          };
-        }
+  meetings: (scheduledOnly = false) => {
+    const input = {
+      year: '2026',
+      ...(scheduledOnly && { ['date_start>']: new Date().toISOString() }),
+    };
+    const key = scheduledOnly ? 'scheduled' : 'all';
+    try {
+      return api
+        .getMeetings(input)
+        .catch((error) => {
+          console.error(error);
+          return null;
+        })
+        .then(async (results) => {
+          if (!results || typeof results === 'string') {
+            return {
+              cached: true,
+              results:
+                (await StorageService.get<Meeting[]>(`meetings${key}`)) ?? [],
+            };
+          }
 
-        await StorageService.set('events', results);
-        return {
-          cached: false,
-          results,
-        };
-      });
+          await StorageService.set(`meetings${key}`, results);
+          return {
+            cached: false,
+            results,
+          };
+        });
+    } catch (e) {
+      return {
+        cached: false,
+        results: [],
+      };
+    }
+  },
+  sessions: (meetingId?: string, scheduledOnly = false) => {
+    const input = {
+      session_type: ['Race', 'Qualifying'],
+      year: '2026',
+      ...(scheduledOnly && { ['date_start>']: new Date().toISOString() }),
+      ...(meetingId && { meeting_key: meetingId }),
+    };
+    const key = scheduledOnly ? 'scheduled' : 'all';
+    try {
+      return api
+        .getSessions(input)
+        .catch((error) => {
+          console.error(error);
+          return null;
+        })
+        .then(async (results) => {
+          if (!results || typeof results === 'string') {
+            return {
+              cached: true,
+              results:
+                (await StorageService.get<Session[]>(`sessions${key}`)) ?? [],
+            };
+          }
+
+          await StorageService.set(`sessions${key}`, results);
+          return {
+            cached: false,
+            results,
+          };
+        });
+    } catch (e) {
+      return {
+        cached: false,
+        results: [],
+      };
+    }
   },
   drivers: () => {
-    return api
-      .getDrivers({
-        meeting_key: 'latest',
-      })
-      .catch((error) => {
-        console.error(error);
-        return null;
-      })
-      .then(async (results) => {
-        if (!results || typeof results === 'string') {
+    try {
+      return api
+        .getDrivers({
+          meeting_key: 'latest',
+        })
+        .catch((error) => {
+          console.error(error);
+          return null;
+        })
+        .then(async (results) => {
+          if (!results || typeof results === 'string') {
+            return {
+              cached: true,
+              results: (await StorageService.get<Driver[]>('drivers')) ?? [],
+            };
+          }
+
+          await StorageService.set('drivers', results);
+
           return {
-            cached: true,
-            results: (await StorageService.get<Driver[]>('drivers')) ?? [],
+            cached: false,
+            results,
           };
-        }
-
-        await StorageService.set('drivers', results);
-
-        return {
-          cached: false,
-          results,
-        };
-      });
+        });
+    } catch (e) {
+      return {
+        cached: false,
+        results: [],
+      };
+    }
   },
 };

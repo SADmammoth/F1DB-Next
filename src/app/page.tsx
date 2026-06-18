@@ -1,6 +1,6 @@
 'use client';
 
-import { Card, Col, Flex, Grid, List, Row } from 'antd';
+import { Card, Col, List, Row } from 'antd';
 import Link from 'next/link';
 
 export default function Home() {

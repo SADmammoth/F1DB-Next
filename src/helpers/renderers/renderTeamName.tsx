@@ -1,7 +1,8 @@
 'use client';
 
+import { Driver } from '../../services/F1ApiService';
+
 import { Typography } from 'antd';
-import { Driver } from 'openf1-js';
 
 export const renderTeamName = (team_name: string, { team_colour }: Driver) => (
   <Typography.Text style={{ color: `#${team_colour}` }}>

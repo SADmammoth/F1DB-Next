@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import './globals.css';
 import { AntdRegistry } from '@ant-design/nextjs-registry';
 import { Layout } from 'antd';
 import { Content } from 'antd/es/layout/layout';

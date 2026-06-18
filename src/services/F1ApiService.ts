@@ -1,10 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-//@ts-nocheck
 /**
  * Source: https://github.com/ianleckey/openf1-js
  */
 
+import axios, { AxiosInstance } from 'axios';
 export interface TeamRadio {
   date: string;
   driver_number: number;
@@ -280,41 +279,3 @@ export class F1ApiService {
     return this._request<Weather[]>('weather', params);
   }
 }
-import axios, { AxiosInstance } from 'axios';
-
-import type {
-  CarData,
-  Driver,
-  Interval,
-  Lap,
-  Location,
-  Meeting,
-  Pit,
-  Position,
-  RaceControl,
-  Session,
-  SessionResult,
-  StartingGrid,
-  Stint,
-  TeamRadio,
-  Weather,
-} from './types.js';
-
-// Re-export all endpoint types for consumers
-export type {
-  CarData,
-  Driver,
-  Interval,
-  Lap,
-  Location,
-  Meeting,
-  Pit,
-  Position,
-  RaceControl,
-  Session,
-  SessionResult,
-  StartingGrid,
-  Stint,
-  TeamRadio,
-  Weather,
-} from './types.js';
