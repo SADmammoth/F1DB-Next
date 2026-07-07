@@ -9,12 +9,12 @@ const ModeSelector = ({ mode }: { mode: 'ALL' | 'SCHEDULED' }) => {
       value={mode}
       options={[
         {
-          label: 'All',
-          value: 'ALL',
-        },
-        {
           label: 'Scheduled Only',
           value: 'SCHEDULED',
+        },
+        {
+          label: 'All',
+          value: 'ALL',
         },
       ]}
       onChange={(mode) => {

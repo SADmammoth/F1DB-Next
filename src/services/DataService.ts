@@ -7,7 +7,7 @@ export const DataService = {
   meetings: (scheduledOnly = false) => {
     const input = {
       year: '2026',
-      ...(scheduledOnly && { ['date_start>']: new Date().toISOString() }),
+      ...(scheduledOnly && { ['date_end>']: new Date().toISOString() }),
     };
     const key = scheduledOnly ? 'scheduled' : 'all';
     try {
@@ -22,7 +22,8 @@ export const DataService = {
             return {
               cached: true,
               results:
-                (await StorageService.get<Meeting[]>(`meetings${key}`)) ?? [],
+                (await StorageService.get<Meeting[]>(`meetings${key}_cache`)) ??
+                [],
             };
           }
 
@@ -43,7 +44,7 @@ export const DataService = {
     const input = {
       session_type: ['Race', 'Qualifying'],
       year: '2026',
-      ...(scheduledOnly && { ['date_start>']: new Date().toISOString() }),
+      ...(scheduledOnly && { ['date_end>']: new Date().toISOString() }),
       ...(meetingId && { meeting_key: meetingId }),
     };
     const key = scheduledOnly ? 'scheduled' : 'all';
@@ -59,7 +60,8 @@ export const DataService = {
             return {
               cached: true,
               results:
-                (await StorageService.get<Session[]>(`sessions${key}`)) ?? [],
+                (await StorageService.get<Session[]>(`sessions${key}_cache`)) ??
+                [],
             };
           }
 
@@ -90,7 +92,8 @@ export const DataService = {
           if (!results || typeof results === 'string') {
             return {
               cached: true,
-              results: (await StorageService.get<Driver[]>('drivers')) ?? [],
+              results:
+                (await StorageService.get<Driver[]>('drivers_cache')) ?? [],
             };
           }
 

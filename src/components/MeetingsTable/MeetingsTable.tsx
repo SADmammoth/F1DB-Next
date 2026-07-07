@@ -3,6 +3,8 @@ import { Alert, Flex, Table } from 'antd';
 import { MeetingData } from './types';
 import { expandableMeetingRow, meetingsColumns } from './meetingsTableParams';
 import ModeSelector from './ModeSelector';
+import { formatDate, weeksUntilMeeting } from '@/helpers/dateHelpers';
+import AutoHeightTable from '../AutoHeightTable';
 
 type Props = {
   mode: 'ALL' | 'SCHEDULED';
@@ -21,15 +23,8 @@ export default async function MeetingsTable({ mode }: Props) {
       meeting_name,
       country_name,
       location,
-      date_start: new Date(date_start).toLocaleString('en-EN', {
-        timeZone: 'Europe/Minsk',
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: 'numeric',
-        minute: 'numeric',
-        hourCycle: 'h24',
-      }),
+      date_start: formatDate(new Date(date_start)),
+      date_relative_start: weeksUntilMeeting(new Date(date_start)),
       sessions: sessions.results
         .map(
           ({
@@ -38,18 +33,12 @@ export default async function MeetingsTable({ mode }: Props) {
             date_start,
             location,
             country_name,
+            session_key,
           }) => ({
             meeting_key: meeting_key.toString(),
+            session_key: session_key.toString(),
             session_name,
-            date_start: new Date(date_start).toLocaleString('en-EN', {
-              timeZone: 'Europe/Minsk',
-              year: 'numeric',
-              month: 'short',
-              day: 'numeric',
-              hour: 'numeric',
-              minute: 'numeric',
-              hourCycle: 'h24',
-            }),
+            date_start: formatDate(new Date(date_start)),
             location,
             country_name,
           })
@@ -61,7 +50,7 @@ export default async function MeetingsTable({ mode }: Props) {
     })
   );
   return (
-    <Flex vertical>
+    <Flex vertical gap='medium' align='stretch'>
       {cached ? <Alert title='Cached Data' type='warning' /> : null}
       <ModeSelector mode={mode} />
       <Table
@@ -69,6 +58,8 @@ export default async function MeetingsTable({ mode }: Props) {
         dataSource={meetingsData}
         columns={meetingsColumns}
         expandable={expandableMeetingRow}
+        scroll={{ x: true, y: 460 }}
+        pagination={{ placement: ['bottomCenter'], pageSize: 6 }}
       />
     </Flex>
   );

@@ -43,6 +43,8 @@ export default async function Drivers() {
             render: renderTeamName,
           },
         ]}
+        scroll={{ x: true, y: 480 }}
+        pagination={{ placement: ['bottomCenter'], pageSize: 5 }}
       />
     </>
   );
