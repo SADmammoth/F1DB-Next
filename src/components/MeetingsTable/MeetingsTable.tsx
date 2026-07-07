@@ -4,7 +4,6 @@ import { MeetingData } from './types';
 import { expandableMeetingRow, meetingsColumns } from './meetingsTableParams';
 import ModeSelector from './ModeSelector';
 import { formatDate, weeksUntilMeeting } from '@/helpers/dateHelpers';
-import AutoHeightTable from '../AutoHeightTable';
 
 type Props = {
   mode: 'ALL' | 'SCHEDULED';

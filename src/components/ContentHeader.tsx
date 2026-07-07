@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { Header } from 'antd/es/layout/layout';
-import { Button, Col, Flex, Row } from 'antd';
+import { Col, Flex, Row } from 'antd';
 import { ArrowLeftOutlined } from '@ant-design/icons';
 import { useRouter } from 'next/navigation';
 
@@ -13,6 +13,7 @@ const ContentHeader = () => {
   const titleMap: Record<string, string> = {
     '/events': 'Events',
     '/drivers': 'Drivers',
+    '/teams': 'Teams',
   };
   return (
     titleMap[pathname] && (

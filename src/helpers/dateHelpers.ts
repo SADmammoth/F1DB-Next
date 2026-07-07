@@ -32,3 +32,30 @@ export function formatDate(date: Date) {
   });
   return formattedDate;
 }
+
+export function formatLapTime(time: number) {
+  const date = new Date();
+  date.setTime(0);
+  date.setMilliseconds(time * 100);
+  return date.toLocaleTimeString('en-EN', {
+    minute: '2-digit',
+    second: '2-digit',
+    fractionalSecondDigits: 3,
+  });
+}
+
+export function formatGap(time: number) {
+  const date = new Date();
+  date.setTime(0);
+  date.setMilliseconds(Math.abs(time * 100));
+  const timeString = date.toLocaleTimeString('en-EN', {
+    minute: '2-digit',
+    second: '2-digit',
+    fractionalSecondDigits: 3,
+  });
+  if (time > 0) {
+    return `+${timeString}`;
+  } else {
+    return `-${timeString}`;
+  }
+}

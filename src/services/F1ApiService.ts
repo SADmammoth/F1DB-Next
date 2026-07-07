@@ -85,6 +85,7 @@ export interface Meeting {
   meeting_name: string;
   meeting_official_name: string;
   year: number;
+  circuit_image: string;
 }
 
 export interface Pit {
@@ -182,14 +183,29 @@ export interface Interval {
   meeting_key: number;
   session_key: number;
 }
+
+export interface TeamChampionship {
+  meeting_key: number;
+  session_key: number;
+  points_current: number;
+  points_start: number;
+  position_current: number;
+  position_start: number;
+  team_name: string;
+}
+
 export interface OpenF1Options {
   baseURL?: string;
   mode?: 'json' | 'csv';
 }
 
+const RATE_LIMIT_MS = 400;
+
 export class F1ApiService {
   private axios: AxiosInstance;
   private mode: 'json' | 'csv';
+
+  private requestsQueue = new Promise((resolve) => resolve(null));
 
   constructor(options: OpenF1Options = {}) {
     this.mode = options.mode === 'csv' ? 'csv' : 'json';
@@ -201,20 +217,32 @@ export class F1ApiService {
     });
   }
 
-  private _request<T = any>(
+  private async _request<T = any>(
     endpoint: string,
     params?: Record<string, any>
   ): Promise<T | string> {
     const useCsv = this.mode === 'csv';
     const reqParams = { ...(params || {}) };
     if (useCsv) reqParams.csv = true;
-    return this.axios
-      .get(endpoint, {
-        params: reqParams,
-        headers: useCsv ? { Accept: 'text/csv' } : undefined,
-        responseType: useCsv ? 'text' : 'json',
-      })
-      .then((res) => res.data);
+
+    const request = () => {
+      return this.axios
+        .get(endpoint, {
+          params: reqParams,
+          headers: useCsv ? { Accept: 'text/csv' } : undefined,
+          responseType: useCsv ? 'text' : 'json',
+        })
+        .then((res) => res.data);
+    };
+
+    this.requestsQueue = this.requestsQueue.then(
+      () =>
+        new Promise((resolve) => {
+          setTimeout(() => request().then(resolve), RATE_LIMIT_MS);
+        })
+    );
+
+    return (await this.requestsQueue) as Promise<T | string>;
   }
 
   async getSessions(params?: Record<string, any>): Promise<Session[] | string> {
@@ -277,5 +305,11 @@ export class F1ApiService {
 
   async getWeather(params?: Record<string, any>): Promise<Weather[] | string> {
     return this._request<Weather[]>('weather', params);
+  }
+
+  async getTeamChampionship(
+    params?: Record<string, any>
+  ): Promise<TeamChampionship[] | string> {
+    return this._request<TeamChampionship[]>('championship_teams', params);
   }
 }

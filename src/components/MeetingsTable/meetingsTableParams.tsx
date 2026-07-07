@@ -1,17 +1,19 @@
 'use client';
 
 import { ExpandableConfig } from 'antd/es/table/interface';
-import { MeetingData, SessionsData } from './types';
-import { Descriptions, Divider, Typography } from 'antd';
+import { MeetingData } from './types';
+import { Descriptions } from 'antd';
 import { ColumnProps } from 'antd/es/table';
-import { DownOutlined, RightOutlined } from '@ant-design/icons';
-const { Text } = Typography;
+import Link from 'next/link';
 
 export const meetingsColumns: ColumnProps<MeetingData>[] = [
   {
     dataIndex: 'meeting_name',
     title: 'Name',
     key: 'name',
+    render: (name, { meeting_key }) => (
+      <Link href={`/events/${meeting_key}`}>{name}</Link>
+    ),
   },
   {
     dataIndex: 'date_relative_start',
