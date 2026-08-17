@@ -199,7 +199,7 @@ export interface OpenF1Options {
   mode?: 'json' | 'csv';
 }
 
-const RATE_LIMIT_MS = 400;
+const RATE_LIMIT_MS = 2000;
 
 export class F1ApiService {
   private axios: AxiosInstance;

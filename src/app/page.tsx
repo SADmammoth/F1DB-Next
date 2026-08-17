@@ -24,7 +24,7 @@ export default function Home() {
                 href: '/teams',
                 title: 'Teams',
                 key: 'teams',
-              },
+              },  
             ]}
             renderItem={({ href, title, key }) => (
               <List.Item key={key}>

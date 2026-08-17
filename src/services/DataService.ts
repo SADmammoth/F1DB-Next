@@ -1,202 +1,95 @@
-import {
-  F1ApiService,
-  Driver,
-  Session,
-  Meeting,
-  TeamChampionship,
-  SessionResult,
-} from './F1ApiService';
-import { StorageService } from './StorageService';
+import { CachingService } from './CachingService';
+import { F1ApiService } from './F1ApiService';
 
 const api = new F1ApiService();
 
 export const DataService = {
   meetings: (scheduledOnly = false, meetingKey: string | null = null) => {
     const input = {
-      year: '2026',
+      // year: '2026',
       ...(scheduledOnly && { ['date_end>']: new Date().toISOString() }),
       ...(meetingKey && { meeting_key: meetingKey }),
     };
     const key = scheduledOnly ? 'scheduled' + meetingKey : 'all' + meetingKey;
-    try {
-      return api
-        .getMeetings(input)
-        .catch((error) => {
-          console.error(error);
-          return null;
-        })
-        .then(async (results) => {
-          if (!results || typeof results === 'string') {
-            return {
-              cached: true,
-              results:
-                (await StorageService.get<Meeting[]>(`meetings${key}_cache`)) ??
-                [],
-            };
-          }
-
-          await StorageService.set(`meetings${key}`, results);
-          return {
-            cached: false,
-            results,
-          };
-        });
-    } catch (e) {
-      return {
-        cached: false,
-        results: [],
-      };
-    }
+    return CachingService.cacheRequest(
+      `meetings_${key}_cache`,
+      api.getMeetings(input)
+    );
   },
   sessions: (meetingId?: string, scheduledOnly = false) => {
     const input = {
-      session_type: ['Race', 'Qualifying'],
-      year: '2026',
+      // year: '2026',
       ...(scheduledOnly && { ['date_end>']: new Date().toISOString() }),
       ...(meetingId && { meeting_key: meetingId }),
     };
     const key = scheduledOnly ? 'scheduled' + meetingId : 'all' + meetingId;
-    try {
-      return api
-        .getSessions(input)
-        .catch((error) => {
-          console.error(error);
-          return null;
-        })
-        .then(async (results) => {
-          if (!results || typeof results === 'string') {
-            return {
-              cached: true,
-              results:
-                (await StorageService.get<Session[]>(`sessions${key}_cache`)) ??
-                [],
-            };
-          }
-
-          await StorageService.set(`sessions${key}`, results);
-          return {
-            cached: false,
-            results,
-          };
-        });
-    } catch (e) {
-      return {
-        cached: false,
-        results: [],
-      };
-    }
+    return CachingService.cacheRequest(
+      `sessions_${key}_cache`,
+      api.getSessions(input)
+    );
   },
   drivers: (
     meetingKey: string | null = null,
-    numbers: string[] | null = null
+    numbers: string[] | null = null,
+    session_key: string | null = null
   ) => {
-    try {
-      return api
-        .getDrivers({
-          meeting_key: meetingKey ?? 'latest',
-          ...(numbers && { driver_number: numbers }),
-        })
-        .catch((error) => {
-          console.error(error);
-          return null;
-        })
-        .then(async (results) => {
-          if (!results || typeof results === 'string') {
-            return {
-              cached: true,
-              results:
-                (await StorageService.get<Driver[]>(
-                  'drivers_cache_' + numbers?.join(',')
-                )) ?? [],
-            };
-          }
-
-          await StorageService.set(
-            'drivers_cache_' + numbers?.join(','),
-            results
-          );
-
-          return {
-            cached: false,
-            results,
-          };
-        });
-    } catch (e) {
-      return {
-        cached: false,
-        results: [],
-      };
-    }
+    const key = `${meetingKey}_${numbers?.join('_')}`;
+    return CachingService.cacheRequest(
+      `drivers_${key}_cache`,
+      api.getDrivers({
+        meeting_key: meetingKey ?? 'latest',
+        session_key: session_key,
+        ...(numbers && { driver_number: numbers }),
+      })
+    );
   },
   teams: () => {
-    try {
-      return api
-        .getTeamChampionship({
-          meeting_key: 'latest',
-        })
-        .catch((error) => {
-          console.error(error);
-          return null;
-        })
-        .then(async (results) => {
-          if (!results || typeof results === 'string') {
-            return {
-              cached: true,
-              results:
-                (await StorageService.get<TeamChampionship[]>('teams')) ?? [],
-            };
-          }
-
-          await StorageService.set('teams', results);
-
-          return {
-            cached: false,
-            results,
-          };
-        });
-    } catch (e) {
-      return {
-        cached: false,
-        results: [],
-      };
-    }
+    return CachingService.cacheRequest(
+      'teams_cache',
+      api.getTeamChampionship({
+        meeting_key: 'latest',
+      })
+    );
   },
   sessionResults: (sessionKeys: string[]) => {
-    try {
-      return api
-        .getSessionResult({
-          session_key: sessionKeys,
-        })
-        .catch((error) => {
-          console.error(error);
-          return null;
-        })
-        .then(async (results) => {
-          if (!results || typeof results === 'string') {
-            return {
-              cached: true,
-              results:
-                (await StorageService.get<SessionResult[]>(
-                  `session_results_${sessionKeys?.join(',')}`
-                )) ?? [],
-            };
-          }
-
-          await StorageService.set(
-            `session_results_${sessionKeys?.join(',')}`,
-            results
-          );
-
-          return {
-            cached: false,
-            results,
-          };
-        });
-    } catch (e) {
-      return {
-        cached: false,
-        results: [],
-      };
-    }
+    return CachingService.cacheRequest(
+      `session_results_${sessionKeys?.join(',')}`,
+      api.getSessionResult({
+        session_key: sessionKeys,
+      })
+    );
+  },
+  positionStats: (session_key: string) => {
+    return CachingService.cacheRequest(
+      `position_${session_key}`,
+      api.getPosition({
+        session_key,
+      })
+    );
+  },
+  raceControl: (session_key: string, category: string[]) => {
+    return CachingService.cacheRequest(
+      `race_control_${category.join('_')}_${session_key}`,
+      api.getRaceControl({
+        category,
+        session_key,
+      })
+    );
+  },
+  laps: (session_key: string) => {
+    return CachingService.cacheRequest(
+      `laps_${session_key}`,
+      api.getLaps({
+        session_key,
+      })
+    );
+  },
+  pits: (session_key: string) => {
+    return CachingService.cacheRequest(
+      `pits_${session_key}`,
+      api.getPit({
+        session_key,
+      })
+    );
   },
 };
