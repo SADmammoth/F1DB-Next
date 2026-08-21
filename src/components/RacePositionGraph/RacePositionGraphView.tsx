@@ -136,7 +136,6 @@ const RacePositionGraphView: React.FC<Props> = ({
           [6, 6, 1, 6, 1, 6],
           [6, 6, 1, 6, 1, 6, 1, 6],
         ];
-        console.log(driverData[0]?.lineVariantNumber);
         return variants[driverData[0]?.lineVariantNumber ?? 0];
       },
     },

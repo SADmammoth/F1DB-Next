@@ -16,6 +16,15 @@ export const DataService = {
       api.getMeetings(input)
     );
   },
+  pastMeetings: () => {
+    const input = {
+      ['date_end<']: new Date().toISOString(),
+    };
+    return CachingService.cacheRequest(
+      `meetings_past_cache`,
+      api.getMeetings(input)
+    );
+  },
   sessions: (meetingId?: string, scheduledOnly = false) => {
     const input = {
       // year: '2026',
@@ -43,11 +52,11 @@ export const DataService = {
       })
     );
   },
-  teams: () => {
+  teams: (meeting_key: string) => {
     return CachingService.cacheRequest(
-      'teams_cache',
+      `teams_${meeting_key}_cache`,
       api.getTeamChampionship({
-        meeting_key: 'latest',
+        meeting_key,
       })
     );
   },

@@ -3,7 +3,15 @@ import { DataService } from '@/services/DataService';
 import { Alert, Table } from 'antd';
 
 export default async function Teams() {
-  const { results: teams, cached } = await DataService.teams();
+  const { results: pastMeetings, cached: meetingsCached } =
+    await DataService.pastMeetings();
+  const lastMeeting = pastMeetings.toSorted(
+    (a, b) =>
+      new Date(b.date_start).valueOf() - new Date(a.date_start).valueOf()
+  )[0];
+  const { results: teams, cached: teamsCached } = await DataService.teams(
+    lastMeeting.meeting_key
+  );
 
   const teamsData = teams.map((team) => {
     const nameKey = team.team_name.toLocaleLowerCase().replaceAll(/\s/g, '');
@@ -15,7 +23,9 @@ export default async function Teams() {
 
   return (
     <>
-      {cached ? <Alert title='Cached Data' type='warning' /> : null}
+      {meetingsCached || teamsCached ? (
+        <Alert title='Cached Data' type='warning' />
+      ) : null}
       <Table
         rowKey='name'
         dataSource={teamsData ?? []}
