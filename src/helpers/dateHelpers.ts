@@ -6,7 +6,7 @@ export function weeksUntilMeeting(start_date: Date) {
   });
 
   const now = new Date();
-  const weeksUntil = Math.floor(
+  const weeksUntil = Math.ceil(
     (start_date.getTime() - now.getTime()) / MS_IN_A_DAY / 7
   );
   if (weeksUntil > 4) {

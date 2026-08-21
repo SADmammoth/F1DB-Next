@@ -16,7 +16,9 @@ async function SessionResults({ meetingKey, sessionKey }: Props) {
     await DataService.sessionResults([sessionKey]);
 
   const { results: drivers, cached: driversCached } = await DataService.drivers(
-    meetingKey
+    meetingKey,
+    null,
+    sessionKey
   );
 
   const isQualifying = sessionResults[0].duration instanceof Array;

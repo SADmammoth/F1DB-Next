@@ -58,26 +58,32 @@ export class CachingService {
         results: cache,
       };
     }
+    try {
+      const results = await request.catch((error) => {
+        console.error(error);
+        return null;
+      });
+      if (results && typeof results !== 'string') {
+        await StorageService.set(key, results);
+        return {
+          cached: false,
+          error: false,
+          results,
+        };
+      }
 
-    const results = await request.catch((error) => {
-      console.error(error);
-      return null;
-    });
-
-    if (results && typeof results !== 'string') {
-      await StorageService.set(key, results);
       return {
         cached: false,
-        error: false,
+        error: true,
         results,
       };
+    } catch {
+      return {
+        cached: false,
+        error: true,
+        results: null,
+      };
     }
-
-    return {
-      cached: false,
-      error: true,
-      results,
-    };
   }
 
   static async cacheRequest<T extends object>(

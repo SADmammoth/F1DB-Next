@@ -33,7 +33,7 @@ export const DataService = {
     numbers: string[] | null = null,
     session_key: string | null = null
   ) => {
-    const key = `${meetingKey}_${numbers?.join('_')}`;
+    const key = `${meetingKey}_${session_key}_${numbers?.join('_')}`;
     return CachingService.cacheRequest(
       `drivers_${key}_cache`,
       api.getDrivers({
