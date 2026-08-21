@@ -1,7 +1,8 @@
+import QualificationGapsGraph from '@/components/QualificationGapsGraph/QualificationGapsGraph';
 import RacePositionGraph from '@/components/RacePositionGraph/RacePositionGraph';
 import SessionResults from '@/components/SessionResults/SessionResults';
 import { DataService } from '@/services/DataService';
-import { Alert, Card, Collapse, Flex, Table } from 'antd';
+import { Alert, Card, Collapse, Flex } from 'antd';
 
 export default async function Session({ params }: PageProps<'/events/[key]'>) {
   const { key } = await params;
@@ -12,14 +13,6 @@ export default async function Session({ params }: PageProps<'/events/[key]'>) {
 
   const { results: sessions, cached: sessionsCached } =
     await DataService.sessions(key, false);
-
-  const raceSession = sessions.find(
-    ({ session_name }) => session_name === 'Race'
-  )?.session_key;
-
-  const sprintSession = sessions.find(
-    ({ session_name }) => session_name === 'Sprint'
-  )?.session_key;
 
   return (
     <Flex vertical gap={20}>
@@ -35,31 +28,63 @@ export default async function Session({ params }: PageProps<'/events/[key]'>) {
       </Card>
       <Collapse
         size='large'
-        items={sessions.map(({ meeting_key, session_key, session_name }) => ({
-          key: session_key,
-          label: session_name,
-          children: (
-            <>
-              <SessionResults
-                sessionKey={session_key.toString()}
-                meetingKey={meeting_key.toString()}
-              />
-              {sprintSession && session_key === sprintSession && (
-                <RacePositionGraph
-                  meeting={key}
-                  session={sprintSession.toString()}
-                />
-              )}
-              {raceSession && session_key === raceSession && (
-                <RacePositionGraph
-                  meeting={key}
-                  session={raceSession.toString()}
-                />
-              )}
-            </>
-          ),
-        }))}
+        items={sessions.map(
+          ({
+            meeting_key,
+            date_start,
+            session_type,
+            session_key,
+            session_name,
+          }) => {
+            const isScheduled =
+              new Date(date_start).valueOf() > new Date().valueOf();
+            return {
+              key: session_key,
+              label: isScheduled
+                ? `${formatDate(
+                    new Date(date_start)
+                  )} - ${session_name} [Scheduled]`
+                : `${formatDate(new Date(date_start))} - ${session_name}`,
+              showArrow: !isScheduled,
+              children: isScheduled ? (
+                <></>
+              ) : (
+                <>
+                  <SessionResults
+                    sessionKey={session_key.toString()}
+                    meetingKey={meeting_key.toString()}
+                  />
+                  {session_type === 'Qualifying' && (
+                    <QualificationGapsGraph
+                      meeting={key}
+                      session={session_key.toString()}
+                    />
+                  )}
+                  {session_type === 'Race' && (
+                    <RacePositionGraph
+                      meeting={key}
+                      session={session_key.toString()}
+                    />
+                  )}
+                </>
+              ),
+            };
+          }
+        )}
       />
     </Flex>
   );
+}
+
+export function formatDate(date: Date) {
+  const formattedDate = date.toLocaleString('en-EN', {
+    timeZone: 'Europe/Minsk',
+    month: 'short',
+    weekday: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: 'numeric',
+    hourCycle: 'h24',
+  });
+  return formattedDate;
 }
