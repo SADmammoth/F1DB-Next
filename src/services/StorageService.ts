@@ -1,21 +1,20 @@
 import { createStorage, Storage } from 'unstorage';
-import netlifyStorage from 'unstorage/drivers/netlify-blobs';
+import vercelBlob from 'unstorage/drivers/vercel-blob';
 import fsDriver from 'unstorage/drivers/fs';
 
 let storage: Storage;
 
-if (process.env.NODE_ENV === 'development') {
+if (process.env.ENVIRONMENT === 'development') {
   storage = createStorage({ driver: fsDriver({ base: './tmp' }) });
 } else if (process.env.NODE_ENV === 'production') {
   storage = createStorage({
-    driver: netlifyStorage({
-      name: 'tmp',
-      siteID: process.env.SITE_ID,
-      token: process.env.BLOBS_TOKEN,
+    driver: vercelBlob({
+      access: 'public',
     }),
   });
 }
 export const StorageService = {
-  set: <T extends object>(key: string, value: T) => storage.setItem(key, value),
+  set: <T extends object>(key: string, value: T) =>
+    storage.setItem(key, value, { allowOverwrite: true }),
   get: <T extends object>(key: string) => storage.getItem<T>(key),
 };
