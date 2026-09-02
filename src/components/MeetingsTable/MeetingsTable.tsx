@@ -4,16 +4,15 @@ import { MeetingData } from './types';
 import { expandableMeetingRow, meetingsColumns } from './meetingsTableParams';
 import ModeSelector from './ModeSelector';
 import { formatDate, weeksUntilMeeting } from '@/helpers/dateHelpers';
+import SortingSelector from './SortingSelector';
 
 type Props = {
-  mode: 'ALL' | 'SCHEDULED';
+  mode: 'ALL' | 'PAST' | 'SCHEDULED';
+  sorting: 'ASC' | 'DESC';
 };
 
-export default async function MeetingsTable({ mode }: Props) {
-  const scheduledOnly = mode === 'SCHEDULED' ? true : false;
-  const { results: meetings, cached } = await DataService.meetings(
-    scheduledOnly
-  );
+export default async function MeetingsTable({ mode, sorting }: Props) {
+  const { results: meetings, cached } = await DataService.meetings(mode);
   const sessions = await DataService.sessions();
 
   const meetingsData: MeetingData[] = meetings.map(
@@ -52,9 +51,12 @@ export default async function MeetingsTable({ mode }: Props) {
     <Flex vertical gap='medium' align='stretch'>
       {cached ? <Alert title='Cached Data' type='warning' /> : null}
       <ModeSelector mode={mode} />
+      <SortingSelector sorting={sorting} />
       <Table
         rowKey='meeting_key'
-        dataSource={meetingsData}
+        dataSource={
+          sorting === 'ASC' ? meetingsData : meetingsData.toReversed()
+        }
         columns={meetingsColumns}
         expandable={expandableMeetingRow}
         scroll={{ x: true, y: 460 }}

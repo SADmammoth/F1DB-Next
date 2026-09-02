@@ -1,11 +1,7 @@
 import MeetingsTable from '@/components/MeetingsTable/MeetingsTable';
 
 export default async function Events({ searchParams }: PageProps<'/events'>) {
-  const params = await searchParams;
-  const mode =
-    'mode' in params && params.mode && params.mode === 'ALL'
-      ? params.mode
-      : 'SCHEDULED';
+  const { mode, sorting } = await searchParams;
 
-  return <MeetingsTable mode={mode} />;
+  return <MeetingsTable mode={mode ?? 'ALL'} sorting={sorting ?? 'ASC'} />;
 }

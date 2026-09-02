@@ -4,24 +4,27 @@ import { F1ApiService } from './F1ApiService';
 const api = new F1ApiService();
 
 export const DataService = {
-  meetings: (scheduledOnly = false, meetingKey: string | null = null) => {
+  meetings: (
+    mode: 'ALL' | 'SCHEDULED' | 'PAST' = 'ALL',
+    meetingKey: string | null = null
+  ) => {
+    let dateFilter = {};
+
+    switch (mode) {
+      case 'SCHEDULED':
+        dateFilter = { ['date_end>']: new Date().toISOString() };
+        break;
+      case 'PAST':
+        dateFilter = { ['date_end<']: new Date().toISOString() };
+        break;
+    }
     const input = {
-      // year: '2026',
-      ...(scheduledOnly && { ['date_end>']: new Date().toISOString() }),
+      year: '2026',
+      ...dateFilter,
       ...(meetingKey && { meeting_key: meetingKey }),
     };
-    const key = scheduledOnly ? 'scheduled' + meetingKey : 'all' + meetingKey;
     return CachingService.cacheRequest(
-      `meetings_${key}_cache`,
-      api.getMeetings(input)
-    );
-  },
-  pastMeetings: () => {
-    const input = {
-      ['date_end<']: new Date().toISOString(),
-    };
-    return CachingService.cacheRequest(
-      `meetings_past_cache`,
+      `meetings_${mode}_${meetingKey}_cache`,
       api.getMeetings(input)
     );
   },
@@ -97,6 +100,14 @@ export const DataService = {
     return CachingService.cacheRequest(
       `pits_${session_key}`,
       api.getPit({
+        session_key,
+      })
+    );
+  },
+  intervals: (session_key: string) => {
+    return CachingService.cacheRequest(
+      `intervals_${session_key}`,
+      api.getIntervals({
         session_key,
       })
     );

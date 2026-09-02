@@ -1,9 +1,10 @@
 'use client';
 
 import { Segmented } from 'antd';
-import { redirect } from 'next/navigation';
+import { redirect, useSearchParams } from 'next/navigation';
 
-const ModeSelector = ({ mode }: { mode: 'ALL' | 'SCHEDULED' }) => {
+const ModeSelector = ({ mode }: { mode: 'ALL' | 'SCHEDULED' | 'PAST' }) => {
+  const params = useSearchParams();
   return (
     <Segmented
       value={mode}
@@ -13,12 +14,18 @@ const ModeSelector = ({ mode }: { mode: 'ALL' | 'SCHEDULED' }) => {
           value: 'SCHEDULED',
         },
         {
+          label: 'Past',
+          value: 'PAST',
+        },
+        {
           label: 'All',
           value: 'ALL',
         },
       ]}
       onChange={(mode) => {
-        redirect(`?mode=${mode}`);
+        const newParams = new URLSearchParams(params);
+        newParams.set('mode', mode);
+        redirect(`?${newParams.toString()}`);
       }}
     />
   );

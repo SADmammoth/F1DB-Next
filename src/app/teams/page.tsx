@@ -4,7 +4,7 @@ import { Alert, Table } from 'antd';
 
 export default async function Teams() {
   const { results: pastMeetings, cached: meetingsCached } =
-    await DataService.pastMeetings();
+    await DataService.meetings('PAST');
   const lastMeeting = pastMeetings.toSorted(
     (a, b) =>
       new Date(b.date_start).valueOf() - new Date(a.date_start).valueOf()

@@ -103,7 +103,7 @@ function extendPositionsData(
     return {
       ...position,
       color: driverData && `#${driverData.driver.team_colour}`,
-      driverName: driverData?.driver.full_name,
+      driverName: driverData?.driver.name_acronym,
       lineVariantNumber:
         driverData?.colorCollisions?.findIndex(
           ({ driver_number }) => driver_number === position.driver_number
@@ -113,6 +113,36 @@ function extendPositionsData(
         position.type === 'pit' ? 'Pitted' : `P${position.position}`,
     };
   });
+}
+
+function duplicatePositions(positions: PositionDataExtended[]) {
+  return positions
+    .toSorted((a, b) => new Date(a.date).valueOf() - new Date(b.date).valueOf())
+    .map((position, i) => {
+      const previousPositions = positions
+        .slice(0, i)
+        .filter(
+          ({ driver_number }) => driver_number === position.driver_number
+        );
+      const previousPosition = previousPositions[previousPositions.length - 1];
+      if (!previousPosition) {
+        return [position];
+      }
+      return [
+        {
+          ...position,
+          date: new Date(
+            Math.max(
+              previousPosition.date.valueOf(),
+              position.date.valueOf() - 50000
+            )
+          ),
+          position: previousPosition.position,
+        },
+        position,
+      ];
+    })
+    .flat();
 }
 
 export function getGraphData(
@@ -298,19 +328,22 @@ export function getGraphData(
     .filter((status) => status !== null);
 
   return {
-    positionsDataExtended: positionsDataExtended
-      .toSorted(
-        (a, b) => new Date(a.date).valueOf() - new Date(b.date).valueOf()
-      )
-      .filter(
-        ({ date }) =>
-          date.valueOf() >= raceStartTime.valueOf() - dataPadding * 2 &&
-          date.valueOf() <= raceEndTime.valueOf() + dataPadding * 2
-      ),
+    positionsDataExtended: duplicatePositions(
+      positionsDataExtended
+        .toSorted(
+          (a, b) => new Date(a.date).valueOf() - new Date(b.date).valueOf()
+        )
+        .filter(
+          ({ date }) =>
+            date.valueOf() >= raceStartTime.valueOf() - dataPadding * 2 &&
+            date.valueOf() <= raceEndTime.valueOf() + dataPadding * 2
+        )
+    ),
     pitPositions: positionsDataExtended.filter(({ type }) => type === 'pit'),
     leaderLapsByDateMap,
     dataByStartingPosition,
     dataByFinalPosition,
+    raceStartTime,
     raceEndTime,
     safetyCarsDates,
     redFlagsDates,

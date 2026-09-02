@@ -1,19 +1,32 @@
 const MS_IN_A_DAY = 24 * 60 * 60 * 1000;
 
-export function weeksUntilMeeting(start_date: Date) {
+export function weeksUntilMeeting(start_date: Date, from?: Date) {
   const relativeTime = new Intl.RelativeTimeFormat('en', {
     numeric: 'auto',
   });
 
-  const now = new Date();
-  const weeksUntil = Math.ceil(
-    (start_date.getTime() - now.getTime()) / MS_IN_A_DAY / 7
+  const today = from ?? new Date();
+  today.setHours(0, 0, 0, 0);
+  const startDate = new Date(start_date);
+  startDate.setHours(0, 0, 0, 0);
+
+  const startDateWeekday = startDate.getUTCDay();
+  const mondayOnMeetingWeek = new Date(
+    start_date.getTime() - startDateWeekday * MS_IN_A_DAY
   );
-  if (weeksUntil > 4) {
+
+  const weekdayToday = today.getUTCDay();
+  const lastMonday = new Date(today.getTime() - weekdayToday * MS_IN_A_DAY);
+
+  const weeksUntil = Math.floor(
+    (mondayOnMeetingWeek.getTime() - lastMonday.getTime()) / (MS_IN_A_DAY * 7)
+  );
+
+  if (Math.abs(weeksUntil) > 4) {
     const monthsUntil =
       start_date.getMonth() -
-      now.getMonth() +
-      (start_date.getFullYear() - now.getFullYear()) * 12;
+      today.getMonth() +
+      (start_date.getFullYear() - today.getFullYear()) * 12;
     return relativeTime.format(monthsUntil, 'month');
   }
 
@@ -36,7 +49,7 @@ export function formatDate(date: Date) {
 export function formatLapTime(time: number) {
   const date = new Date();
   date.setTime(0);
-  date.setMilliseconds(time * 100);
+  date.setMilliseconds(time * 1000);
   return date.toLocaleTimeString('en-EN', {
     minute: '2-digit',
     second: '2-digit',
