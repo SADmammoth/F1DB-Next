@@ -1,5 +1,5 @@
 import { cacheLife } from 'next/cache';
-import { CachingService } from '@/app/lib/services/CachingService';
+import { CachingService } from '@/lib/services/CachingService';
 import { api } from './_api';
 
 export async function getDrivers(sessionKey: string) {

@@ -1,8 +1,8 @@
 import { AntdRegistry } from '@ant-design/nextjs-registry';
 import { Col, Layout, Row } from 'antd';
 import { Content } from 'antd/es/layout/layout';
-import ThemeProvider from '@/app/_components/ThemeProvider';
-import ContentHeader from '@/app/_components/ContentHeader';
+import ThemeProvider from '@/components/ThemeProvider';
+import ContentHeader from '@/components/ContentHeader';
 import { Suspense } from 'react';
 
 const RootLayout = ({ children }: React.PropsWithChildren) => {

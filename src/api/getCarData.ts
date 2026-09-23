@@ -1,6 +1,6 @@
 import { cacheLife } from 'next/cache';
 import { CarData } from '../lib/types/carData';
-import { ResponseType } from '@/app/lib/services/CachingService';
+import { ResponseType } from '@/lib/services/CachingService';
 
 export async function getCarData(): Promise<ResponseType<CarData>> {
   'use cache';

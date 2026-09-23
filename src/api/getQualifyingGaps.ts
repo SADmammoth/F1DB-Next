@@ -2,7 +2,7 @@ import { cacheLife } from 'next/cache';
 import { getDrivers } from './getDrivers';
 import { getLaps } from './getLaps';
 import { getSessionResultsData } from './getSessionResultsData';
-import { ResponseType } from '@/app/lib/services/CachingService';
+import { ResponseType } from '@/lib/services/CachingService';
 import { SessionResultsData } from '../lib/types/sessionResults';
 import { QualifyingGapData } from '../lib/types/gaps';
 

@@ -1,6 +1,6 @@
 import { cacheLife } from 'next/cache';
 import { api } from './_api';
-import { CachingService } from '@/app/lib/services/CachingService';
+import { CachingService } from '@/lib/services/CachingService';
 
 export async function getRacePositions(sessionKey: string) {
   'use cache';

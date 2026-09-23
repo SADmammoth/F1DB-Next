@@ -2,9 +2,9 @@
 
 import { Flex, Table } from 'antd';
 import { Suspense } from 'react';
-import DataTable from '@/app/_components/DataTable';
-import { ResponseType } from '@/app/lib/services/CachingService';
-import { Team } from '@/app/lib/types/teams';
+import DataTable from '@/components/DataTable';
+import { ResponseType } from '@/lib/services/CachingService';
+import { Team } from '@/lib/types/teams';
 import Image from 'next/image';
 
 type Props = {

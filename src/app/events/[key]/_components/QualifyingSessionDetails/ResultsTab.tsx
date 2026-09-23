@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { Table } from 'antd';
-import DataTable from '@/app/_components/DataTable';
-import { getSessionResultsData } from '@/app/api/getSessionResultsData';
+import DataTable from '@/components/DataTable';
+import { getSessionResultsData } from '@/api/getSessionResultsData';
 
 type Props = {
   sessionKey: string;

@@ -1,15 +1,15 @@
 'use client';
 
-import { EventData } from '@/app/lib/types/events';
+import { EventData } from '@/lib/types/events';
 import { Descriptions, Flex, Table } from 'antd';
 import Link from 'next/link';
 import { Suspense, useEffect, useState, useTransition } from 'react';
 import FilterSelector from './FilterSelector';
 import SortSelector from './SortSelector';
 import { useSearchParams } from 'next/navigation';
-import DataTable from '@/app/_components/DataTable';
+import DataTable from '@/components/DataTable';
 import { useRouter } from 'next/navigation';
-import { ResponseType } from '@/app/lib/services/CachingService';
+import { ResponseType } from '@/lib/services/CachingService';
 
 type Props = {
   eventsDataPromise: Promise<ResponseType<EventData[]>>;

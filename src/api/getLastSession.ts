@@ -1,6 +1,6 @@
 import { cacheLife } from 'next/cache';
-import { ResponseType } from '@/app/lib/services/CachingService';
-import { Session } from '@/app/lib/services/F1ApiService';
+import { ResponseType } from '@/lib/services/CachingService';
+import { Session } from '@/lib/services/F1ApiService';
 import { getSessions } from './getSessions';
 import { getLastMeeting } from './getLastMeeting';
 

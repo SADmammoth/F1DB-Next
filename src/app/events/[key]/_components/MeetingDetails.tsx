@@ -1,7 +1,7 @@
 'use client';
 
-import { ResponseType } from '@/app/lib/services/CachingService';
-import { Meeting } from '@/app/lib/services/F1ApiService';
+import { ResponseType } from '@/lib/services/CachingService';
+import { Meeting } from '@/lib/services/F1ApiService';
 import { ArrowLeftOutlined } from '@ant-design/icons';
 import { Alert, Card, Flex, Typography } from 'antd';
 import Image from 'next/image';

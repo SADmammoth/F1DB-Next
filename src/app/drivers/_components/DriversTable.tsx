@@ -2,10 +2,10 @@
 
 import { Flex, Table, Typography } from 'antd';
 import { Suspense } from 'react';
-import DataTable from '@/app/_components/DataTable';
-import { ResponseType } from '@/app/lib/services/CachingService';
+import DataTable from '@/components/DataTable';
+import { ResponseType } from '@/lib/services/CachingService';
 import Image from 'next/image';
-import { Driver } from '@/app/lib/services/F1ApiService';
+import { Driver } from '@/lib/services/F1ApiService';
 
 type Props = {
   driversDataPromise: Promise<ResponseType<Driver[]>>;

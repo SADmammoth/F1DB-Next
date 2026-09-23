@@ -1,6 +1,6 @@
 'use client';
 
-import { ResponseType } from '@/app/lib/services/CachingService';
+import { ResponseType } from '@/lib/services/CachingService';
 import { Alert, Empty, Flex, Table, TableProps } from 'antd';
 import React, { use } from 'react';
 

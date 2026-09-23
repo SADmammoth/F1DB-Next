@@ -1,8 +1,8 @@
 import { Suspense } from 'react';
 import { Card } from 'antd';
 import QualifyingGapsGraph from './QualifyingGapsGraph';
-import { getCarData } from '@/app/api/getCarData';
-import { getQualifyingGaps } from '@/app/api/getQualifyingGaps';
+import { getCarData } from '@/api/getCarData';
+import { getQualifyingGaps } from '@/api/getQualifyingGaps';
 
 type Props = {
   sessionKey: string;

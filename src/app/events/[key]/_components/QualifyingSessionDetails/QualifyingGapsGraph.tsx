@@ -3,9 +3,9 @@
 import { use, useState } from 'react';
 import { Alert, Card } from 'antd';
 import { Scatter } from '@ant-design/charts';
-import { QualifyingGapData } from '@/app/lib/types/gaps';
-import { ResponseType } from '@/app/lib/services/CachingService';
-import { CarData } from '@/app/lib/types/carData';
+import { QualifyingGapData } from '@/lib/types/gaps';
+import { ResponseType } from '@/lib/services/CachingService';
+import { CarData } from '@/lib/types/carData';
 import Color from 'colorjs.io';
 
 type Props = {

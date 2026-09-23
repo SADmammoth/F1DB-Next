@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { Card } from 'antd';
 import RacePositionsGraph from './RacePositionsGraph';
-import { getRacePositionsGraphData } from '@/app/api/getRacePositionsGraphData';
+import { getRacePositionsGraphData } from '@/api/getRacePositionsGraphData';
 
 type Props = {
   sessionKey: string;

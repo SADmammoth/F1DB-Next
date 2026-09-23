@@ -1,6 +1,6 @@
-import { Meeting } from '@/app/lib/services/F1ApiService';
+import { Meeting } from '@/lib/services/F1ApiService';
 import { api } from './_api';
-import { CachingService } from '@/app/lib/services/CachingService';
+import { CachingService } from '@/lib/services/CachingService';
 import { cacheLife } from 'next/cache';
 
 async function meetingRequest(key: string): Promise<Meeting | string> {

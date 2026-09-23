@@ -1,6 +1,6 @@
 import { Flex } from 'antd';
-import { FilterSearchParam, SortSearchParam } from '../lib/types/events';
-import { getMeetingData } from '../api/getMeetingData';
+import { FilterSearchParam, SortSearchParam } from '../../lib/types/events';
+import { getMeetingData } from '../../api/getMeetingData';
 import EventsTable from './_components/EventsTable';
 
 type Props = {

@@ -1,9 +1,9 @@
 import { cacheLife } from 'next/cache';
 import { getSessionsResults } from './getSessionsResults';
 import { getDrivers } from './getDrivers';
-import { formatGap, formatLapTime } from '@/app/lib/dateHelpers';
+import { formatGap, formatLapTime } from '@/lib/dateHelpers';
 import { SessionResultsData } from '../lib/types/sessionResults';
-import { ResponseType } from '@/app/lib/services/CachingService';
+import { ResponseType } from '@/lib/services/CachingService';
 
 export async function getSessionResultsData(
   sessionKey: string

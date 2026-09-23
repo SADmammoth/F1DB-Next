@@ -1,5 +1,5 @@
-import { getMeetingByKey } from '@/app/api/getMeetingByKey';
-import { getSessions } from '@/app/api/getSessions';
+import { getMeetingByKey } from '@/api/getMeetingByKey';
+import { getSessions } from '@/api/getSessions';
 import { Card, Flex } from 'antd';
 import MeetingDetails from './_components/MeetingDetails';
 import SessionsList from './_components/SessionsList';

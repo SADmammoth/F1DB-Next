@@ -1,6 +1,6 @@
-import { Session } from '@/app/lib/services/F1ApiService';
+import { Session } from '@/lib/services/F1ApiService';
 import { api } from './_api';
-import { CachingService } from '@/app/lib/services/CachingService';
+import { CachingService } from '@/lib/services/CachingService';
 import { cacheLife } from 'next/cache';
 
 async function sessionRequest(key: string): Promise<Session | string> {

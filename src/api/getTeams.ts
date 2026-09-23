@@ -1,8 +1,5 @@
 import { cacheLife } from 'next/cache';
-import {
-  CachingService,
-  ResponseType,
-} from '@/app/lib/services/CachingService';
+import { CachingService, ResponseType } from '@/lib/services/CachingService';
 import { Team } from '../lib/types/teams';
 import { api } from './_api';
 

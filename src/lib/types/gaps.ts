@@ -1,4 +1,4 @@
-import { Driver, SessionResult } from '@/app/lib/services/F1ApiService';
+import { Driver, SessionResult } from '@/lib/services/F1ApiService';
 
 export type QualifyingGapData = {
   distanceToLeaderMeters: number;

@@ -6,7 +6,7 @@ import {
   Position,
   RaceControl,
   SessionResult,
-} from '@/app/lib/services/F1ApiService';
+} from '@/lib/services/F1ApiService';
 import { cacheLife } from 'next/cache';
 import { getDrivers } from './getDrivers';
 import { getRacePositions } from './getRacePositions';
@@ -19,7 +19,7 @@ import {
   PositionDataExtended,
   RacePositionsGraphData,
 } from '../lib/types/positions';
-import { ResponseType } from '@/app/lib/services/CachingService';
+import { ResponseType } from '@/lib/services/CachingService';
 
 export async function getRacePositionsGraphData(
   sessionKey: string

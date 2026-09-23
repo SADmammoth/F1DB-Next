@@ -1,17 +1,11 @@
 import { cacheLife } from 'next/cache';
-import { FilterSearchParam } from '../lib/types/events';
-import { CachingService } from '@/app/lib/services/CachingService';
 import { api } from './_api';
+import { FilterSearchParam } from '../lib/types/events';
+import { CachingService } from '@/lib/services/CachingService';
 
-export async function getSessions({
-  filter,
-  meetingKey,
-}: {
-  filter?: FilterSearchParam;
-  meetingKey?: string;
-}) {
+export async function getMeetings(filter?: FilterSearchParam) {
   'use cache';
-  cacheLife('days');
+  cacheLife('weeks');
 
   let dateFilter = {};
 
@@ -26,12 +20,11 @@ export async function getSessions({
   const input = {
     year: '2026',
     ...dateFilter,
-    ...(meetingKey && { meeting_key: meetingKey }),
   };
 
   // Stale-if-error
   return await CachingService.cacheRequest(
-    `meetings_${filter}_${meetingKey}_cache`,
-    api.getSessions(input)
+    `meetings_${filter}_cache`,
+    api.getMeetings(input)
   );
 }

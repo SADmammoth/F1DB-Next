@@ -1,6 +1,6 @@
 'use client';
 
-import { ResponseType } from '@/app/lib/services/CachingService';
+import { ResponseType } from '@/lib/services/CachingService';
 import { TableColumnProps, TableProps } from 'antd';
 import React, { use } from 'react';
 import DataTable from './DataTable';

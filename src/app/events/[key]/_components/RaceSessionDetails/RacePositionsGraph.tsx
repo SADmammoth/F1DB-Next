@@ -3,8 +3,8 @@
 import {
   PositionDataExtended,
   RacePositionsGraphData,
-} from '@/app/lib/types/positions';
-import { ResponseType } from '@/app/lib/services/CachingService';
+} from '@/lib/types/positions';
+import { ResponseType } from '@/lib/services/CachingService';
 import { Line } from '@ant-design/charts';
 import { Alert, Card } from 'antd';
 import React, { use } from 'react';

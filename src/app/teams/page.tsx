@@ -1,5 +1,5 @@
 import { Flex } from 'antd';
-import { getTeamsForLastMeeting } from '../api/getTeamsForLastMeeting';
+import { getTeamsForLastMeeting } from '../../api/getTeamsForLastMeeting';
 import TeamsTable from './_components/TeamsTable';
 
 export default async function Teams() {
