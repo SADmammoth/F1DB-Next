@@ -5,7 +5,7 @@ import { Suspense } from 'react';
 import DataTable from '@/components/DataTable';
 import { ResponseType } from '@/lib/services/CachingService';
 import Image from 'next/image';
-import { Driver } from '@/lib/services/F1ApiService';
+import { Driver } from '@/lib/services/OpenF1ApiService';
 
 type Props = {
   driversDataPromise: Promise<ResponseType<Driver[]>>;

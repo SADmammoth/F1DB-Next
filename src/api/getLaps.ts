@@ -1,5 +1,5 @@
 import { cacheLife } from 'next/cache';
-import { api } from './_api';
+import { openF1Api } from './_api';
 import { CachingService } from '@/lib/services/CachingService';
 
 export async function getLaps(sessionKey: string) {
@@ -9,6 +9,6 @@ export async function getLaps(sessionKey: string) {
   // Stale-if-error
   return await CachingService.cacheRequest(
     `laps_${sessionKey}_cache`,
-    api.getLaps({ session_key: sessionKey })
+    openF1Api.getLaps({ session_key: sessionKey })
   );
 }

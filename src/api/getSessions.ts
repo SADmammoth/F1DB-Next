@@ -1,7 +1,7 @@
 import { cacheLife } from 'next/cache';
 import { FilterSearchParam } from '../lib/types/events';
 import { CachingService } from '@/lib/services/CachingService';
-import { api } from './_api';
+import { openF1Api } from './_api';
 
 export async function getSessions({
   filter,
@@ -32,6 +32,6 @@ export async function getSessions({
   // Stale-if-error
   return await CachingService.cacheRequest(
     `meetings_${filter}_${meetingKey}_cache`,
-    api.getSessions(input)
+    openF1Api.getSessions(input)
   );
 }

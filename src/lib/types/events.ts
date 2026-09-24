@@ -1,3 +1,4 @@
+import { Meeting } from '../services/OpenF1ApiService';
 import { SessionsData } from './sessions';
 
 export type EventData = {
@@ -11,3 +12,16 @@ export type EventData = {
 
 export type SortSearchParam = 'ASC' | 'DESC';
 export type FilterSearchParam = 'ALL' | 'PAST' | 'SCHEDULED';
+
+export type FastestLapData = {
+  time: string;
+  timeMS: number;
+  driverName: string;
+  date: Date;
+  details?: string;
+};
+
+export type MeetingDetailsData = Meeting & {
+  fastestRaceLap?: FastestLapData | null;
+  fastestQualifyingLap?: FastestLapData | null;
+};

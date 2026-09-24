@@ -1,4 +1,4 @@
-import { SessionResult } from '@/lib/services/F1ApiService';
+import { SessionResult } from '@/lib/services/OpenF1ApiService';
 
 export type SessionResultsData = SessionResult & {
   position?: number | 'NC';

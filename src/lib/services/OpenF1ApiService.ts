@@ -199,7 +199,7 @@ export interface OpenF1Options {
   mode?: 'json' | 'csv';
 }
 
-export class F1ApiService {
+export class OpenF1ApiService {
   private axios: AxiosInstance;
   private mode: 'json' | 'csv';
   private requestsRateLimitMS: number;

@@ -1,4 +1,4 @@
-import { TeamChampionship } from '@/lib/services/F1ApiService';
+import { TeamChampionship } from '@/lib/services/OpenF1ApiService';
 
 export type Team = TeamChampionship & {
   carImage: string;

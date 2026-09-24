@@ -6,7 +6,7 @@ import {
   Position,
   RaceControl,
   SessionResult,
-} from '@/lib/services/F1ApiService';
+} from '@/lib/services/OpenF1ApiService';
 import { cacheLife } from 'next/cache';
 import { getDrivers } from './getDrivers';
 import { getRacePositions } from './getRacePositions';

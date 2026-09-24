@@ -1,10 +1,10 @@
-import { Meeting } from '@/lib/services/F1ApiService';
-import { api } from './_api';
+import { Meeting } from '@/lib/services/OpenF1ApiService';
+import { openF1Api } from './_api';
 import { CachingService } from '@/lib/services/CachingService';
 import { cacheLife } from 'next/cache';
 
 async function meetingRequest(key: string): Promise<Meeting | string> {
-  const meetings = await api.getMeetings({ meeting_key: key });
+  const meetings = await openF1Api.getMeetings({ meeting_key: key });
 
   if (!(meetings instanceof Array) || meetings.length === 0) {
     return 'Not found';

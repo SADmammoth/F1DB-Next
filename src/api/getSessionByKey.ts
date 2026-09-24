@@ -1,10 +1,10 @@
-import { Session } from '@/lib/services/F1ApiService';
-import { api } from './_api';
+import { Session } from '@/lib/services/OpenF1ApiService';
+import { openF1Api } from './_api';
 import { CachingService } from '@/lib/services/CachingService';
 import { cacheLife } from 'next/cache';
 
 async function sessionRequest(key: string): Promise<Session | string> {
-  const sessions = await api.getSessions({ session_key: key });
+  const sessions = await openF1Api.getSessions({ session_key: key });
 
   if (!(sessions instanceof Array) || sessions.length === 0) {
     return 'Not found';

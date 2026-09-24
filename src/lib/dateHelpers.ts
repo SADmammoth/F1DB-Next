@@ -46,10 +46,10 @@ export function formatDate(date: Date) {
   return formattedDate;
 }
 
-export function formatLapTime(time: number) {
+export function formatLapTime(timeS: number) {
   const date = new Date();
   date.setTime(0);
-  date.setMilliseconds(time * 1000);
+  date.setMilliseconds(timeS * 1000);
   return date.toLocaleTimeString('en-EN', {
     minute: '2-digit',
     second: '2-digit',
@@ -57,18 +57,35 @@ export function formatLapTime(time: number) {
   });
 }
 
-export function formatGap(time: number) {
+export function formatGap(timeS: number) {
   const date = new Date();
   date.setTime(0);
-  date.setMilliseconds(Math.abs(time * 100));
+  date.setMilliseconds(Math.abs(timeS * 100));
   const timeString = date.toLocaleTimeString('en-EN', {
     minute: '2-digit',
     second: '2-digit',
     fractionalSecondDigits: 3,
   });
-  if (time > 0) {
+  if (timeS > 0) {
     return `+${timeString}`;
   } else {
     return `-${timeString}`;
   }
+}
+
+export function timeStringToMS(timeString: string) {
+  const timeStringRegex = /(?<m>\d+):(?<s>\d+)\.(?<ms>\d+)/;
+  const time = timeString.match(timeStringRegex);
+
+  if (!time || !time.groups) {
+    return NaN;
+  }
+
+  const { m, s, ms } = time.groups;
+
+  const minutesNumber = parseInt(m);
+  const secondsNumber = parseInt(s);
+  const millisecondsNumber = parseInt(ms);
+
+  return millisecondsNumber + secondsNumber * 1000 + minutesNumber * 60000;
 }

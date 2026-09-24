@@ -1,5 +1,5 @@
 import { cacheLife } from 'next/cache';
-import { api } from './_api';
+import { openF1Api } from './_api';
 import { CachingService } from '@/lib/services/CachingService';
 
 export async function getRaceControlEvents({
@@ -15,6 +15,6 @@ export async function getRaceControlEvents({
   // Stale-if-error
   return await CachingService.cacheRequest(
     `race_control_${sessionKey}_${categories.join('_')}_cache`,
-    api.getRaceControl({ session_key: sessionKey, category: categories })
+    openF1Api.getRaceControl({ session_key: sessionKey, category: categories })
   );
 }

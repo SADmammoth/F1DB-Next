@@ -1,7 +1,7 @@
 import { cacheLife } from 'next/cache';
 import { ResponseType } from '@/lib/services/CachingService';
 import { getMeetings } from './getMeetings';
-import { Meeting } from '@/lib/services/F1ApiService';
+import { Meeting } from '@/lib/services/OpenF1ApiService';
 
 export async function getLastMeeting(): Promise<ResponseType<Meeting>> {
   'use cache';

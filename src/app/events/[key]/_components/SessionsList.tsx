@@ -1,6 +1,6 @@
 import { formatDate } from '@/lib/dateHelpers';
 import { ResponseType } from '@/lib/services/CachingService';
-import { Session } from '@/lib/services/F1ApiService';
+import { Session } from '@/lib/services/OpenF1ApiService';
 import { Alert, Collapse } from 'antd';
 import React, { use } from 'react';
 import RaceSessionDetails from './RaceSessionDetails/RaceSessionDetails';

@@ -43,7 +43,11 @@ export class CachingService {
     } catch (e) {
       const results = (await StorageService.get<T>(key)) ?? null;
       if (!results) {
-        throw new Error('Request failed');
+        return {
+          results: null,
+          cached: false,
+          error: true,
+        };
       }
       return {
         cached: true,
@@ -80,9 +84,17 @@ export class CachingService {
         };
       }
 
-      throw new Error('Request failed');
+      return {
+        results: null,
+        cached: false,
+        error: true,
+      };
     } catch {
-      throw new Error('Request failed');
+      return {
+        results: null,
+        cached: false,
+        error: true,
+      };
     }
   }
 
@@ -113,8 +125,13 @@ export class CachingService {
           results,
         };
       })
-      .catch(() => {
-        throw new Error('Request failed');
+      .catch((e) => {
+        console.log(e);
+        return {
+          results: null,
+          cached: false,
+          error: true,
+        };
       }) as Promise<ResponseType<T>>;
   }
 }

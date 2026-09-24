@@ -1,4 +1,4 @@
-import { Position } from '@/lib/services/F1ApiService';
+import { Position } from '@/lib/services/OpenF1ApiService';
 
 export type PositionData = Position & { type?: string };
 export type PositionDataExtended = Omit<PositionData, 'date'> & {

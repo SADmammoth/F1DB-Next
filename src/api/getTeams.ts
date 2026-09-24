@@ -1,7 +1,7 @@
 import { cacheLife } from 'next/cache';
 import { CachingService, ResponseType } from '@/lib/services/CachingService';
 import { Team } from '../lib/types/teams';
-import { api } from './_api';
+import { openF1Api } from './_api';
 
 export async function getTeams(
   meetingKey: string
@@ -16,7 +16,7 @@ export async function getTeams(
     error: teamsError,
   } = await CachingService.cacheRequest(
     `teams_${meetingKey}_cache`,
-    api.getTeamChampionship({
+    openF1Api.getTeamChampionship({
       meeting_key: meetingKey,
     })
   );
