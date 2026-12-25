@@ -11,10 +11,12 @@ import React, { use } from 'react';
 
 type Props = {
   racePositionsGraphDataPromise: Promise<ResponseType<RacePositionsGraphData>>;
+  driversNames?: 'short' | 'full';
 };
 
 const RacePositionsGraph: React.FC<Props> = ({
   racePositionsGraphDataPromise,
+  driversNames = 'short',
 }) => {
   const { results, cached, error } = use(racePositionsGraphDataPromise);
 
@@ -89,7 +91,7 @@ const RacePositionsGraph: React.FC<Props> = ({
         },
       },
       colorField: 'color',
-      seriesField: 'driverName',
+      seriesField: 'driverNameAcronym',
       xField: 'date',
       yField: 'position',
       legend: false,
@@ -125,7 +127,7 @@ const RacePositionsGraph: React.FC<Props> = ({
   const config = {
     data: positionsDataExtended,
     colorField: 'color',
-    seriesField: 'driverName',
+    seriesField: 'driverNameAcronym',
     scale: {
       color: {
         type: 'identity',
@@ -196,7 +198,11 @@ const RacePositionsGraph: React.FC<Props> = ({
               if (!driver) {
                 return `P${labelPosition} `;
               }
-              return driver.driverName + ` - P${labelPosition} `;
+              return (
+                (driversNames === 'short'
+                  ? driver.driverNameAcronym
+                  : driver.driverLastName) + ` - P${labelPosition} `
+              );
             },
           },
           title: 'Driver - Start Position',
@@ -221,7 +227,7 @@ const RacePositionsGraph: React.FC<Props> = ({
               if (!driver) {
                 return ` P${labelPosition}`;
               }
-              return ` P${labelPosition} - ` + driver.driverName;
+              return ` P${labelPosition} - ` + driver.driverNameAcronym;
             },
             title: 'Driver - Finish Position',
           },
@@ -240,10 +246,10 @@ const RacePositionsGraph: React.FC<Props> = ({
     ],
   };
   return (
-    <Card>
+    <>
       {cached && <Alert title='Cached Data' type='warning' />}
       <Line {...config} />
-    </Card>
+    </>
   );
 };
 

@@ -11,9 +11,14 @@ import Color from 'colorjs.io';
 type Props = {
   qualifyingGapsPromise: Promise<ResponseType<QualifyingGapData[]>>;
   carDataPromise: Promise<ResponseType<CarData>>;
+  driversNames?: 'short' | 'full';
 };
 
-function QualifyingGapsGraph({ qualifyingGapsPromise, carDataPromise }: Props) {
+function QualifyingGapsGraph({
+  qualifyingGapsPromise,
+  carDataPromise,
+  driversNames = 'short',
+}: Props) {
   const {
     results: qualifyingGapsResults,
     cached: qualifyingGapsCached,
@@ -59,7 +64,11 @@ function QualifyingGapsGraph({ qualifyingGapsPromise, carDataPromise }: Props) {
           if (!result) {
             return `P${labelPosition} `;
           }
-          return result.driver?.name_acronym + ` - P${labelPosition} `;
+          return (
+            (driversNames === 'short'
+              ? result.driver?.name_acronym
+              : result.driver?.last_name) + ` - P${labelPosition} `
+          );
         },
       },
       x: {
@@ -115,7 +124,7 @@ function QualifyingGapsGraph({ qualifyingGapsPromise, carDataPromise }: Props) {
   };
 
   return (
-    <Card>
+    <>
       {(carDataCached || qualifyingGapsCached) && (
         <Alert title='Cached Data' type='warning' />
       )}
@@ -137,7 +146,7 @@ function QualifyingGapsGraph({ qualifyingGapsPromise, carDataPromise }: Props) {
           });
         }}
       />
-    </Card>
+    </>
   );
 }
 

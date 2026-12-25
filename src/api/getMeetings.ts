@@ -16,6 +16,9 @@ export async function getMeetings(filter?: FilterSearchParam) {
     case 'PAST':
       dateFilter = { ['date_end<']: new Date().toISOString() };
       break;
+    case 'PAST_AND_STARTED':
+      dateFilter = { ['date_start<']: new Date().toISOString() };
+      break;
   }
   const input = {
     year: '2026',

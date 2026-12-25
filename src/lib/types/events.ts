@@ -11,7 +11,11 @@ export type EventData = {
 };
 
 export type SortSearchParam = 'ASC' | 'DESC';
-export type FilterSearchParam = 'ALL' | 'PAST' | 'SCHEDULED';
+export type FilterSearchParam =
+  | 'ALL'
+  | 'PAST'
+  | 'SCHEDULED'
+  | 'PAST_AND_STARTED';
 
 export type FastestLapData = {
   time: string;

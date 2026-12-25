@@ -4,7 +4,8 @@ export type PositionData = Position & { type?: string };
 export type PositionDataExtended = Omit<PositionData, 'date'> & {
   date: Date;
   color?: string;
-  driverName?: string;
+  driverNameAcronym?: string;
+  driverLastName?: string;
   lineVariantNumber?: number;
 };
 

@@ -43,8 +43,9 @@ export async function getRacePositionsGraphData(
     error: raceControlError,
   } = await getRaceControlEvents({
     sessionKey,
-    categories: ['SafetyCar', 'SessionStatus'],
+    categories: ['SafetyCar', 'SessionStatus', 'Other'],
   });
+
   const {
     results: laps,
     cached: lapsCached,
@@ -135,6 +136,7 @@ function getSafetyCarsDates(
   const safetyCarsDates = [];
   let deployedDate = null;
 
+  console.log(raceControlEvents);
   for (let i = 0; i < raceControlEvents.length; i++) {
     if (
       raceControlEvents[i].category === 'SafetyCar' &&
@@ -149,7 +151,9 @@ function getSafetyCarsDates(
       (deployedDate &&
         ((raceControlEvents[i].category === 'SafetyCar' &&
           raceControlEvents[i].message.includes('ENDING')) ||
-          raceControlEvents[i].message.includes('SESSION ABORTED'))) ||
+          raceControlEvents[i].message.includes('SESSION ABORTED') ||
+          (raceControlEvents[i].category === 'Other' &&
+            raceControlEvents[i].message.includes('OVERTAKE ENABLED')))) ||
       (deployedDate && i === raceControlEvents.length - 1)
     ) {
       safetyCarsDates.push({
@@ -198,7 +202,8 @@ function extendPositionsData(
     return {
       ...position,
       color: driverData && `#${driverData.driver.team_colour}`,
-      driverName: driverData?.driver.name_acronym,
+      driverNameAcronym: driverData?.driver.name_acronym,
+      driverLastName: driverData?.driver.last_name,
       lineVariantNumber:
         driverData?.colorCollisions?.findIndex(
           ({ driver_number }) => driver_number === position.driver_number
@@ -251,7 +256,6 @@ export function mapToGraphData(
   const finishedDrivers = sessionResults
     .filter(({ dnf, dns }) => !dnf && !dns)
     .toSorted((a, b) => a.position - b.position);
-
   const lastFinishedDriver =
     finishedDrivers[finishedDrivers.length - 1].driver_number;
 
@@ -430,6 +434,7 @@ export function mapToGraphData(
             date.valueOf() >= raceStartTime.valueOf() - dataPadding * 2 &&
             date.valueOf() <= raceEndTime.valueOf() + dataPadding * 2
         )
+        .filter(({ position }) => position < startingPositions.length)
     ),
     pitPositions: positionsDataExtended.filter(({ type }) => type === 'pit'),
     leaderLapsByDateMap,

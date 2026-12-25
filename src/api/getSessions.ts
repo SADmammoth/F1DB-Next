@@ -1,7 +1,8 @@
 import { cacheLife } from 'next/cache';
 import { FilterSearchParam } from '../lib/types/events';
-import { CachingService } from '@/lib/services/CachingService';
+import { CachingService, ResponseType } from '@/lib/services/CachingService';
 import { openF1Api } from './_api';
+import { Session } from '@/lib/services/OpenF1ApiService';
 
 export async function getSessions({
   filter,
@@ -9,7 +10,7 @@ export async function getSessions({
 }: {
   filter?: FilterSearchParam;
   meetingKey?: string;
-}) {
+}): Promise<ResponseType<Session[]>> {
   'use cache';
   cacheLife('days');
 
@@ -21,6 +22,9 @@ export async function getSessions({
       break;
     case 'PAST':
       dateFilter = { ['date_end<']: new Date().toISOString() };
+      break;
+    case 'PAST_AND_STARTED':
+      dateFilter = { ['date_start<']: new Date().toISOString() };
       break;
   }
   const input = {
